@@ -1,0 +1,53 @@
+{
+  "challenge_module": "Palomar.Challenge",
+  "solution_module": "Palomar.Solution",
+  "theorem_names": [
+    "NonlinearMaxwellStability3DChallenge.kerr_scalar_maxwell_log_stability_3d",
+    "NonlinearMaxwellStability3DChallenge.kerr_scalar_maxwell_nonvacuous_3d",
+    "NonlinearMaxwellStability3DChallenge.shg_chi2_tensor_maxwell_log_stability_3d",
+    "NonlinearMaxwellStability3DChallenge.shg_chi2_tensor_maxwell_nonvacuous_3d",
+    "NonlinearMaxwellStability3DChallenge.chi3_tensor_maxwell_log_stability_3d",
+    "NonlinearMaxwellStability3DChallenge.chi3_tensor_maxwell_small_data_wellposed_3d",
+    "NonlinearMaxwellStability3DChallenge.chi3_tensor_maxwell_nonvacuous_3d"
+  ],
+  "definition_names": [
+    "NonlinearMaxwellStability3DChallenge.R3",
+    "NonlinearMaxwellStability3DChallenge.VF",
+    "NonlinearMaxwellStability3DChallenge.cubeQ",
+    "NonlinearMaxwellStability3DChallenge.cubeQc",
+    "NonlinearMaxwellStability3DChallenge.cubeK",
+    "NonlinearMaxwellStability3DChallenge.pd",
+    "NonlinearMaxwellStability3DChallenge.lap",
+    "NonlinearMaxwellStability3DChallenge.pdC",
+    "NonlinearMaxwellStability3DChallenge.pdWC",
+    "NonlinearMaxwellStability3DChallenge.curlW",
+    "NonlinearMaxwellStability3DChallenge.curlG",
+    "NonlinearMaxwellStability3DChallenge.nsq",
+    "NonlinearMaxwellStability3DChallenge.KClass",
+    "NonlinearMaxwellStability3DChallenge.IsMaxData",
+    "NonlinearMaxwellStability3DChallenge.C4LeV",
+    "NonlinearMaxwellStability3DChallenge.pecCoeff",
+    "NonlinearMaxwellStability3DChallenge.n1Norm",
+    "NonlinearMaxwellStability3DChallenge.W2PNormLe",
+    "NonlinearMaxwellStability3DChallenge.tanCurlSq",
+    "NonlinearMaxwellStability3DChallenge.IsSmallSolK",
+    "NonlinearMaxwellStability3DChallenge.KDataClose",
+    "NonlinearMaxwellStability3DChallenge.Tens3",
+    "NonlinearMaxwellStability3DChallenge.SClass",
+    "NonlinearMaxwellStability3DChallenge.tAct",
+    "NonlinearMaxwellStability3DChallenge.IsSmallSolS",
+    "NonlinearMaxwellStability3DChallenge.SDataClose",
+    "NonlinearMaxwellStability3DChallenge.Tens4",
+    "NonlinearMaxwellStability3DChallenge.TSymm",
+    "NonlinearMaxwellStability3DChallenge.TClass",
+    "NonlinearMaxwellStability3DChallenge.polT",
+    "NonlinearMaxwellStability3DChallenge.IsSmallSolT",
+    "NonlinearMaxwellStability3DChallenge.TDataClose"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

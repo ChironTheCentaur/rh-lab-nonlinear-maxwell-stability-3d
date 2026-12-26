@@ -1,0 +1,15 @@
+/-
+Copyright 2026 Skyler Niedzielski.
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+-/
+module
+
+public import Palomar.Solution
+
+#print axioms NonlinearMaxwellStability3DChallenge.kerr_scalar_maxwell_log_stability_3d
+#print axioms NonlinearMaxwellStability3DChallenge.kerr_scalar_maxwell_nonvacuous_3d
+#print axioms NonlinearMaxwellStability3DChallenge.shg_chi2_tensor_maxwell_log_stability_3d
+#print axioms NonlinearMaxwellStability3DChallenge.shg_chi2_tensor_maxwell_nonvacuous_3d
+#print axioms NonlinearMaxwellStability3DChallenge.chi3_tensor_maxwell_log_stability_3d
+#print axioms NonlinearMaxwellStability3DChallenge.chi3_tensor_maxwell_small_data_wellposed_3d
+#print axioms NonlinearMaxwellStability3DChallenge.chi3_tensor_maxwell_nonvacuous_3d

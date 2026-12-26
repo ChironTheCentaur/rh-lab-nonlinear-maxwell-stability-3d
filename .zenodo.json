@@ -1,0 +1,21 @@
+{
+  "title": "3D Nonlinear Time-Harmonic Maxwell Logarithmic Stability: Scalar Kerr, Full chi^(2) SHG, and Full chi^(3) Kerr Tensors (Lean 4.36.0)",
+  "upload_type": "software",
+  "description": "Standalone 78-module Lean 4.36.0 + Mathlib formalization of explicit O((log(1/delta))^(-4)) L^2 logarithmic stability estimates for scalar Kerr, full 27-entry chi^(2) SHG tensor, and full 81-entry chi^(3) Kerr tensor 3D time-harmonic Maxwell inverse boundary value problems on the PEC cube, with small-data well-posedness and strong distinct-coefficient non-vacuity witnesses.",
+  "creators": [
+    {
+      "name": "Niedzielski, Skyler"
+    }
+  ],
+  "license": "apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "Maxwell equations",
+    "Kerr nonlinearity",
+    "second harmonic generation",
+    "chi(2) susceptibility tensor",
+    "chi(3) susceptibility tensor",
+    "inverse boundary value problem",
+    "logarithmic stability"
+  ]
+}
