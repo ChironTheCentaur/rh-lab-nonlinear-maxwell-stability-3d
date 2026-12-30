@@ -28,9 +28,12 @@ confidence.
   background (`ε = ε₀`, `μ = μ₀` known; constants absorbed into the tensors).
 * Unknowns: two **real** tensor fields `χ i j l` (the 2ω-channel tensor `χ(2ω;ω,ω)`) and `χo i j l`
   (the ω-channel tensor `χ(ω;−ω,2ω)`), each entry in Kerr's `KClass a M` (C⁴, support in
-  `K = [a,π−a]³`, H⁴-type bounds), each symmetric in its last two indices. The antisymmetric
-  `(j,l)` part is not a parameter of the system. No Kleinman symmetry, no crystal class, no relation
-  between `χ` and `χo` is assumed. The paper step allows complex tensors; that is not frozen.
+  `K = [a,π−a]³`, H⁴-type bounds), and each placed in `SClass a M` (symmetric in its last two
+  indices). For `χ`, `(j,l)`-symmetry is sharp because `χ(u₁, u₁)` contracts two copies of `u₁`;
+  for `χo`, which acts on the distinct fields `(ū₁, u₂)`, `(j,l)`-symmetry is an extra uniform
+  class restriction in the statement (not used anywhere in the stability proof). No Kleinman
+  symmetry, no crystal class, and no relation between `χ` and `χo` is assumed. The paper step
+  allows complex tensors; that is not frozen.
 * System (bilinear contractions `χ(A,B)ᵢ = Σⱼₗ χᵢⱼₗ Aⱼ Bₗ`, with the conjugate in the ω channel):
   `∇×∇×u₁ − k²u₁ = 2χo(ū₁, u₂)`, `∇×∇×u₂ − 4k²u₂ = χ(u₁, u₁)` in `Q`.
 * Wave number: `k > 0` with `8k²` odd, so neither `k²` (gap 1/8) nor `4k² ∈ ℤ + ½` (gap 1/2) is a
