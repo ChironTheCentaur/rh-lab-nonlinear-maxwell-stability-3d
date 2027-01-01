@@ -44,8 +44,9 @@ def curlG (E : VF) (x : R3) : Fin 3 → ℂ :=
     pdC 0 (fun y => E y 1) x - pdC 1 (fun y => E y 0) x]
 /-- Hermitian squared modulus `|z|² = ∑ᵢ |zᵢ|²`. -/
 def nsq (z : Fin 3 → ℂ) : ℝ := ∑ i, ‖z i‖ ^ 2
-/-- Admissible lossless scalar coefficient class `𝒦(a, M)`: real `q`, `C⁴`, `tsupport q ⊆ K`,
-`‖Δ q‖, ‖Δ ∂ⱼ q‖, ‖Δ ∂ᵢ∂ⱼ q‖ ≤ M` in `L²`. -/
+/-- Admissible real-valued scalar coefficient class `𝒦(a, M)`: real `q`, `C⁴`, `tsupport q ⊆ K`,
+`‖Δ q‖, ‖Δ ∂ⱼ q‖, ‖Δ ∂ᵢ∂ⱼ q‖ ≤ M` in `L²`. (Real-valuedness only; no loss or
+energy-conservation condition is imposed or claimed.) -/
 def KClass (a M : ℝ) (q : R3 → ℝ) : Prop :=
   ContDiff ℝ 4 q ∧ tsupport q ⊆ cubeK a ∧ ∫ x, (lap q x) ^ 2 ≤ M ^ 2 ∧
     (∀ j, ∫ x, (lap (pd j q) x) ^ 2 ≤ M ^ 2) ∧ ∀ i j, ∫ x, (lap (pd i (pd j q)) x) ^ 2 ≤ M ^ 2
@@ -77,13 +78,20 @@ def IsSmallSolK (q : R3 → ℝ) (k r₀ : ℝ) (v u : VF) : Prop :=
       curlW (curlW u) x - ((k ^ 2 : ℝ) : ℂ) • u x + ((q x * nsq (u x) : ℝ) : ℂ) • u x = 0) ∧
     (∀ x ∈ cubeQc, ∀ i, (x i = 0 ∨ x i = π) → ∀ j, j ≠ i → u x j = v x j) ∧
     W2PNormLe (fun x => u x - v x) r₀
-/-- Scalar Kerr–Maxwell `δ`-close tangential-curl data hypothesis. -/
+/-- Scalar Kerr–Maxwell `δ`-close tangential-curl data hypothesis: for every admissible incident
+field `v` (entire `C⁴`, `∇×∇×v = k² v`, `‖v‖_{C⁴(Q̄)} ≤ ρ₀`) there exist small solutions `u` for `q`
+and `u'` for `q'` (each with correction `u - v`, resp. `u' - v`, in the `r₀`-ball of the PEC Wiener
+norm `W2PNormLe`) whose measured tangential curls differ by at most `δ` in `L²(∂Q)`. -/
 def KDataClose (k ρ₀ r₀ δ : ℝ) (q q' : R3 → ℝ) : Prop :=
   ∀ v, IsMaxData k v → C4LeV v ρ₀ → ∃ u u', IsSmallSolK q k r₀ v u ∧ IsSmallSolK q' k r₀ v u' ∧
     tanCurlSq (fun x => u x - u' x) ≤ δ ^ 2
 /-- Real third-order SHG susceptibility tensor field `χ i j l : ℝ³ → ℝ`. -/
 abbrev Tens3 := Fin 3 → Fin 3 → Fin 3 → R3 → ℝ
-/-- Admissible SHG tensor class: every entry in `KClass a M` and symmetric in `(j, l)`. -/
+/-- Admissible SHG tensor class: every entry real and in `KClass a M`, and symmetric in `(j, l)`.
+For the recovered 2ω tensor `χ` the symmetry loses nothing, since `χ(u₁, u₁)` contracts two copies of
+`u₁` and the `(j, l)`-antisymmetric part cancels there. For the ω-channel tensor `χo`, which acts on
+the two different arguments `ū₁` and `u₂`, the antisymmetric part could contribute to the equation;
+membership of `χo` in this class is an admissibility assumption. -/
 def SClass (a M : ℝ) (χ : Tens3) : Prop :=
   (∀ i j l, KClass a M (χ i j l)) ∧ ∀ i j l x, χ i j l x = χ i l j x
 /-- Bilinear SHG contraction `χ(A, B)ᵢ = ∑ⱼₗ χᵢⱼₗ(x) Aⱼ Bₗ`. -/
@@ -97,7 +105,11 @@ def IsSmallSolS (χ χo : Tens3) (k r₀ : ℝ) (v u₁ u₂ : VF) : Prop :=
     (∀ x ∈ cubeQ, curlW (curlW u₂) x - ((4 * k ^ 2 : ℝ) : ℂ) • u₂ x = tAct χ x (u₁ x) (u₁ x)) ∧
     (∀ x ∈ cubeQc, ∀ i, (x i = 0 ∨ x i = π) → ∀ j, j ≠ i → u₁ x j = v x j ∧ u₂ x j = 0) ∧
     W2PNormLe (fun x => u₁ x - v x) r₀ ∧ W2PNormLe u₂ r₀
-/-- SHG Maxwell `δ`-close 2ω tangential-curl data hypothesis. -/
+/-- SHG Maxwell `δ`-close 2ω tangential-curl data hypothesis: for every admissible ω-incident field
+`v` (entire `C⁴`, `∇×∇×v = k² v`, `‖v‖_{C⁴(Q̄)} ≤ ρ₀`) there exist small solutions `(u₁, u₂)` for
+`(χ, χo)` and `(u₁', u₂')` for `(χ', χo')`, each with correction `u₁ - v` in the `r₀`-ball of the PEC
+Wiener norm and, separately, second-harmonic field `u₂` in the `r₀`-ball of the PEC Wiener norm, whose
+measured 2ω tangential curls (of `u₂`, `u₂'`) differ by at most `δ` in `L²(∂Q)`. -/
 def SDataClose (k ρ₀ r₀ δ : ℝ) (χ χo χ' χo' : Tens3) : Prop :=
   ∀ v, IsMaxData k v → C4LeV v ρ₀ → ∃ u₁ u₂ u₁' u₂' : VF,
     IsSmallSolS χ χo k r₀ v u₁ u₂ ∧ IsSmallSolS χ' χo' k r₀ v u₁' u₂' ∧
@@ -106,7 +118,8 @@ def SDataClose (k ρ₀ r₀ δ : ℝ) (χ χo χ' χo' : Tens3) : Prop :=
 abbrev Tens4 := R3 → Fin 3 → Fin 3 → Fin 3 → Fin 3 → ℝ
 /-- Symmetry of `χ⁽³⁾` in the two non-conjugated slots: `χᵢⱼₖₗ = χᵢₗₖⱼ`. -/
 def TSymm (χ : Tens4) : Prop := ∀ x i j k l, χ x i j k l = χ x i l k j
-/-- Admissible `χ⁽³⁾` tensor class: `(j, l)`-symmetric with every entry in `KClass a M`. -/
+/-- Admissible `χ⁽³⁾` tensor class: real, `(j, l)`-symmetric, with every entry in `KClass a M`.
+(Real-valuedness and slot symmetry only; no loss or energy-conservation condition is imposed.) -/
 def TClass (a M : ℝ) (χ : Tens4) : Prop :=
   TSymm χ ∧ ∀ i j k l, KClass a M (fun x => χ x i j k l)
 /-- Third-order Kerr polarization `P(E)ᵢ = ∑ⱼₖₗ χᵢⱼₖₗ Eⱼ Ēₖ Eₗ`. -/
@@ -118,13 +131,20 @@ def IsSmallSolT (χ : Tens4) (k r₀ : ℝ) (v u : VF) : Prop :=
     (∀ x ∈ cubeQ, curlW (curlW u) x - ((k ^ 2 : ℝ) : ℂ) • u x + polT χ x (u x) = 0) ∧
     (∀ x ∈ cubeQc, ∀ i, (x i = 0 ∨ x i = π) → ∀ j, j ≠ i → u x j = v x j) ∧
     W2PNormLe (fun x => u x - v x) r₀
-/-- Full `χ⁽³⁾` Kerr–Maxwell `δ`-close tangential-curl data hypothesis. -/
+/-- Full `χ⁽³⁾` Kerr–Maxwell `δ`-close tangential-curl data hypothesis: for every admissible incident
+field `v` (entire `C⁴`, `∇×∇×v = k² v`, `‖v‖_{C⁴(Q̄)} ≤ ρ₀`) there exist small solutions `u` for `χ`
+and `u'` for `χ'` (each with correction `u - v`, resp. `u' - v`, in the `r₀`-ball of the PEC Wiener
+norm `W2PNormLe`) whose measured tangential curls differ by at most `δ` in `L²(∂Q)`. -/
 def TDataClose (k ρ₀ r₀ δ : ℝ) (χ χ' : Tens4) : Prop :=
   ∀ v, IsMaxData k v → C4LeV v ρ₀ → ∃ u u', IsSmallSolT χ k r₀ v u ∧ IsSmallSolT χ' k r₀ v u' ∧
     tanCurlSq (fun x => u x - u' x) ≤ δ ^ 2
 
 /-- **Theorem 1 (Theorem K — Scalar Kerr–Maxwell `O((log(1/δ))⁻⁴)` Stability):**
-Explicit `L²(Q)` log stability (`C = √(1 + 36 M²)(40π)⁴`) for `q(x)` in `∇×∇×E - k² E + q|E|²E = 0`. -/
+`L²(Q)` log stability for real `q(x)` in `∇×∇×E - k² E + q|E|²E = 0`: there exist constants
+`C > 0`, `r₁ > 0` and, for `0 < ρ₀, r₀ ≤ r₁`, some `δ₀ ∈ (0, 1)` such that `KDataClose` (for every
+admissible incident field, small solutions for both `q` and `q'` with corrections in the `r₀` PEC
+Wiener ball and tangential curls `δ`-close in `L²(∂Q)`) implies `‖q - q'‖_{L²(Q)} ≤ C (log(1/δ))⁻⁴`.
+The constant `C` is existential; this statement does not fix its value. -/
 theorem kerr_scalar_maxwell_log_stability_3d
     {a M k : ℝ} (ha : 0 < a) (ha' : a < π / 2) (hM : 0 < M) (hk : 0 < k)
     (hk2 : ∃ m : ℤ, k ^ 2 = m + 1 / 2) :
@@ -145,8 +165,12 @@ theorem kerr_scalar_maxwell_nonvacuous_3d
   sorry
 
 /-- **Theorem 3 (Theorem S — Full 27-Entry `χ⁽²⁾` SHG Maxwell `O((log(1/δ))⁻⁴)` Stability):**
-Explicit `L²(Q)` log stability (`C = √(27(1 + 36 M²))(16π)⁴`) for the full 27-entry symmetric
-second-harmonic tensor `χ⁽²⁾` at `8k²` odd from ω-driven / 2ω-measured tangential-curl data. -/
+`L²(Q)` log stability for the full 27-entry real `(j, l)`-symmetric second-harmonic tensor `χ⁽²⁾` at
+`8k²` odd from ω-driven / 2ω-measured tangential-curl data, with an existential constant `C > 0`
+(value not fixed by this statement). The hypothesis `SDataClose` requires, for every admissible
+ω-incident field, small solutions for both tensor pairs with `u₁ - v` and, separately, `u₂` in the
+`r₀` PEC Wiener ball and 2ω tangential curls `δ`-close in `L²(∂Q)`. Input-slot symmetry of the
+ω-channel tensors `χo, χo'` is an admissibility assumption; `χo` is not estimated. -/
 theorem shg_chi2_tensor_maxwell_log_stability_3d
     {a M k : ℝ} (ha : 0 < a) (ha' : a < π / 2) (hM : 0 < M) (hk : 0 < k)
     (hk8 : ∃ m : ℤ, 8 * k ^ 2 = 2 * m + 1) :
@@ -167,8 +191,10 @@ theorem shg_chi2_tensor_maxwell_nonvacuous_3d
   sorry
 
 /-- **Theorem 5 (Theorem T — Full 81-Entry `χ⁽³⁾` Kerr–Maxwell `O((log(1/δ))⁻⁴)` Stability):**
-Explicit `L²(Q)` log stability (`C = 9√(1 + 36 M²)(50π)⁴`) for the full `(j, l)`-symmetric
-fourth-order Kerr susceptibility tensor `χ⁽³⁾` in `∇×∇×E - k² E + P(E) = 0`. -/
+`L²(Q)` log stability for the full real `(j, l)`-symmetric fourth-order Kerr susceptibility tensor
+`χ⁽³⁾` in `∇×∇×E - k² E + P(E) = 0`, with an existential constant `C > 0` (value not fixed by this
+statement), under `TDataClose` (for every admissible incident field, small solutions for both `χ`
+and `χ'` with corrections in the `r₀` PEC Wiener ball and tangential curls `δ`-close in `L²(∂Q)`). -/
 theorem chi3_tensor_maxwell_log_stability_3d
     {a M k : ℝ} (ha : 0 < a) (ha' : a < π / 2) (hM : 0 < M) (hk : 0 < k)
     (hk2 : ∃ m : ℤ, k ^ 2 = m + 1 / 2) :
@@ -180,7 +206,10 @@ theorem chi3_tensor_maxwell_log_stability_3d
             C * Real.log (1 / δ) ^ (-4 : ℝ) := by
   sorry
 
-/-- **Theorem 6 (Full `χ⁽³⁾` Small-Data PEC Well-Posedness):** Existence and uniqueness on `Q̄`. -/
+/-- **Theorem 6 (Full `χ⁽³⁾` Small-Data PEC Well-Posedness):** For small admissible data
+(`‖v‖_{C⁴(Q̄)} ≤ ρ₁`) there exists a small `C²(Q̄)` PEC solution `u` with `‖u - v‖_{W²,𝒫} ≤ r₀`, and
+it is unique on the closed cube `Q̄` among solutions `u'` whose correction `u' - v` satisfies the same
+PEC Wiener bound `‖u' - v‖_{W²,𝒫} ≤ r₀`; no uniqueness outside this class is asserted. -/
 theorem chi3_tensor_maxwell_small_data_wellposed_3d
     {a M k : ℝ} (ha : 0 < a) (ha' : a < π / 2) (hk : 0 < k)
     (hk2 : ∃ m : ℤ, k ^ 2 = m + 1 / 2) :

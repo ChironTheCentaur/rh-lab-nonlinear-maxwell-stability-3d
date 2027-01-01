@@ -29,9 +29,10 @@ confidence.
 * Unknowns: two **real** tensor fields `χ i j l` (the 2ω-channel tensor `χ(2ω;ω,ω)`) and `χo i j l`
   (the ω-channel tensor `χ(ω;−ω,2ω)`), each entry in Kerr's `KClass a M` (C⁴, support in
   `K = [a,π−a]³`, H⁴-type bounds), and each placed in `SClass a M` (symmetric in its last two
-  indices). For `χ`, `(j,l)`-symmetry is sharp because `χ(u₁, u₁)` contracts two copies of `u₁`;
-  for `χo`, which acts on the distinct fields `(ū₁, u₂)`, `(j,l)`-symmetry is an extra uniform
-  class restriction in the statement (not used anywhere in the stability proof). No Kleinman
+  indices). For the recovered `χ`, `(j,l)`-symmetry loses nothing because `χ(u₁, u₁)` contracts two
+  copies of `u₁`, so the antisymmetric part cancels there; for `χo`, which acts on the two different
+  arguments `(ū₁, u₂)`, the antisymmetric part can contribute to the equation, and `(j,l)`-symmetry
+  of `χo` is an admissibility assumption of the statement (not used in the stability proof). No Kleinman
   symmetry, no crystal class, and no relation between `χ` and `χo` is assumed. The paper step
   allows complex tensors; that is not frozen.
 * System (bilinear contractions `χ(A,B)ᵢ = Σⱼₗ χᵢⱼₗ Aⱼ Bₗ`, with the conjugate in the ω channel):

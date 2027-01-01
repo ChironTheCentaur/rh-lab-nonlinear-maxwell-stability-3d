@@ -28,7 +28,7 @@ The cube, the derivatives and the cutoff cube `K` are those of the quadratic-gra
 ## Scope, stated openly
 
 * Domain: the cube `Q = (0,π)³` with a perfectly conducting boundary (tangential data).
-  Coefficient `q`: **real** (lossless Kerr), `C⁴`, support in `K = [a, π−a]³`, with
+  Coefficient `q`: **real-valued**, `C⁴`, support in `K = [a, π−a]³`, with
   `‖Δq‖, ‖Δ∂ⱼq‖, ‖Δ∂ᵢ∂ⱼq‖ ≤ M` in `L²`. The paper step allows complex `q`; that generalization is
   not frozen. The fields are complex (`ℂ³`-valued), as they must be for plane waves.
 * Wave number: `k > 0` with `k² ∈ ℤ + ½`, so `k²` is never a PEC eigenvalue `|n|²` of the cube.
